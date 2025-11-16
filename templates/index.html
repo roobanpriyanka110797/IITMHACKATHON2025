@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI in Road Safety - Ministry of Road Transport & Highways (MoRTH)">
+    <title>AI in Road Safety - MoRTH</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <script>
+        // 🕒 Real-time Clock
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('clock').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        window.onload = updateClock;
+    </script>
+
+    <style>
+        /* Table Styling */
+        table.result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            font-size: 15px;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        table.result-table th {
+            background: #293a80;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        table.result-table td {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            vertical-align: top;
+        }
+        table.result-table tr:nth-child(even) {
+            background: #f4f7ff;
+        }
+        .table-container {
+            margin-top: 40px;
+            padding: 20px;
+            background: #eef2ff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+        <div class="timer">
+            <span id="clock"></span>
+        </div>
+    </header>
+
+    <!-- Ticker -->
+    <div class="ticker">
+        <div class="ticker-text">
+            🤖 Smarter Roads. Safer Journeys. | 🚦 AI Making Every Drive Safer | 🛡️ Safety Through Innovation
+        </div>
+    </div>
+
+    <!-- PDF Upload Form -->
+    <form class="upload-form" action="/" method="POST" enctype="multipart/form-data">
+        <label for="file">Upload a PDF File:</label>
+        <input type="file" id="file" name="file"  required>
+        <button type="submit">Read PDF</button>
+    </form>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if table_data %}
+    <div class="table-container">
+        <h2>📊 Prediction Results</h2>
+
+        <!-- Inject Flask Table -->
+        {{ table_data | safe }}
+
+        <a href="/export" class="export-btn">📤 Export Report as PDF</a>
+    </div>
+    {% endif %}
+</body>
+</html>
